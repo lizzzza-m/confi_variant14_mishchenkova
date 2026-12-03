@@ -1,0 +1,3 @@
+(def health 100);
+(def player 'Alex');
+({ ?(player), ?(health + 50), ?(len(player)), ({ 1, 2, 3 }) })

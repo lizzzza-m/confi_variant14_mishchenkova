@@ -1,0 +1,2 @@
+(def products ({ 'bread', 'milk', 'tea' }));
+({ 'shop', ?(len(products)), ?(products) })
