@@ -1,8 +1,10 @@
 import argparse
 import sys
-import yaml
 from pathlib import Path
-from parser import Parser
+
+import yaml
+
+from src.parser import Parser
 
 
 def main():
@@ -10,9 +12,11 @@ def main():
     cli.add_argument('-i', '--input', required=True, help='Путь к файлу')
     args = cli.parse_args()
     try:
-        values = Parser(Path(args.input).read_text(encoding='utf-8-sig')).parse()
+        source = Path(args.input).read_text(encoding='utf-8-sig')
+        values = Parser(source).parse()
         result = values[0] if len(values) == 1 else values
-        print(yaml.safe_dump(result, allow_unicode=True, sort_keys=False), end='')
+        output = yaml.safe_dump(result, allow_unicode=True, sort_keys=False)
+        print(output, end='')
     except (OSError, ValueError) as error:
         print(f'Ошибка: {error}', file=sys.stderr)
         return 1
